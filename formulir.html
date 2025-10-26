@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran (Dark Mode)</title>
+
+  <!-- Bootstrap lokal -->
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+
+  <!-- Ikon Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <script>
+    function validasiForm(event) {
+      event.preventDefault();
+
+      const nama = document.getElementById("nama").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const alertBox = document.getElementById("alertBox");
+
+      alertBox.classList.add("d-none"); // sembunyikan alert sebelumnya
+
+      // Reset ikon
+      resetIkon();
+
+      // Validasi input kosong
+      if (!nama || !email || !password) {
+        tampilkanAlert("Semua kolom wajib diisi!", "danger");
+        if (!nama) beriIkon("nama", false);
+        if (!email) beriIkon("email", false);
+        if (!password) beriIkon("password", false);
+        return;
+      }
+
+      // Validasi format email
+      const polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!polaEmail.test(email)) {
+        tampilkanAlert("Format email tidak valid! (contoh: nama@domain.com)", "warning");
+        beriIkon("email", false);
+        return;
+      }
+
+      // Validasi panjang password
+      if (password.length < 8) {
+        tampilkanAlert("Password harus minimal 8 karakter!", "warning");
+        beriIkon("password", false);
+        return;
+      }
+
+      // Semua valid ✅
+      tampilkanAlert("Formulir berhasil dikirim!", "success");
+      beriIkon("nama", true);
+      beriIkon("email", true);
+      beriIkon("password", true);
+
+      document.getElementById("formPendaftaran").reset();
+    }
+
+    // Fungsi menampilkan alert Bootstrap
+    function tampilkanAlert(pesan, tipe) {
+      const alertBox = document.getElementById("alertBox");
+      alertBox.className = `alert alert-${tipe} mt-3`;
+      alertBox.textContent = pesan;
+      alertBox.classList.remove("d-none");
+    }
+
+    // Tambahkan ikon validasi
+    function beriIkon(id, valid) {
+      const ikon = document.getElementById(`ikon-${id}`);
+      if (valid) {
+        ikon.innerHTML = '<i class="bi bi-check-circle-fill text-success"></i>';
+      } else {
+        ikon.innerHTML = '<i class="bi bi-x-circle-fill text-danger"></i>';
+      }
+    }
+
+    // Reset ikon
+    function resetIkon() {
+      ["nama", "email", "password"].forEach(id => {
+        document.getElementById(`ikon-${id}`).innerHTML = "";
+      });
+    }
+  </script>
+</head>
+<body class="bg-dark text-light d-flex align-items-center min-vh-100">
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <!-- Card Form -->
+        <div class="card bg-secondary text-white shadow-lg border-0 rounded-4">
+          <div class="card-body p-4">
+            <h3 class="text-center mb-4"><i class="bi bi-person-circle me-2"></i>Formulir Pendaftaran</h3>
+
+            <!-- Alert -->
+            <div id="alertBox" class="alert d-none" role="alert"></div>
+
+            <!-- Form -->
+            <form id="formPendaftaran" onsubmit="validasiForm(event)">
+              <div class="mb-3 position-relative">
+                <label for="nama" class="form-label">Nama Lengkap</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="nama" placeholder="Masukkan nama Anda">
+                  <span class="input-group-text bg-transparent border-0" id="ikon-nama"></span>
+                </div>
+              </div>
+
+              <div class="mb-3 position-relative">
+                <label for="email" class="form-label">Email</label>
+                <div class="input-group">
+                  <input type="email" class="form-control" id="email" placeholder="nama@domain.com">
+                  <span class="input-group-text bg-transparent border-0" id="ikon-email"></span>
+                </div>
+              </div>
+
+              <div class="mb-3 position-relative">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="password" placeholder="Minimal 8 karakter">
+                  <span class="input-group-text bg-transparent border-0" id="ikon-password"></span>
+                </div>
+              </div>
+
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-light text-dark fw-bold">
+                  <i class="bi bi-send me-1"></i> Kirim
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
